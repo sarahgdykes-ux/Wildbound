@@ -26,7 +26,7 @@ The following issues have been identified and should be addressed:
 - ⚠️ **WB-A09**: Sanctuary transfer uses wrong method - Fixed to use transfer_to_party()
 - ⚠️ **WB-A10**: Relationship farming - Still allows repeated clicks (needs cooldown)
 - ✅ **WB-A11**: Creature encounters repeat - Fixed with is_encountered flag
-- ⚠️ **WB-A12**: Dialogue doesn't block movement - Needs implementation
+- ✅ **WB-A12**: Dialogue doesn't block movement - Player movement and interactions are disabled while dialogue is visible
 
 ### Remaining Issues
 - **WB-A13**: Evolution requirements not fully evaluated (fire_victories, hp_remaining_avg, etc.)

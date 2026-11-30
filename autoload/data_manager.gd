@@ -20,6 +20,7 @@ func _ready() -> void:
 ## Load all game data files
 func load_all_data() -> void:
 	print("DataManager: Loading game data...")
+	is_loaded = false
 
 	var error_occurred := false
 	var error_message := ""
@@ -52,102 +53,68 @@ func load_all_data() -> void:
 
 ## Load creature species data from JSON files
 func load_creature_data() -> bool:
-	var dir = DirAccess.open("res://data/creatures/")
-	if not dir:
-		print("DataManager: Failed to open creatures directory")
-		return false
-
-	dir.list_dir_begin()
-	var file_name = dir.get_next()
-
-	while file_name != "":
-		if file_name.ends_with(".json"):
-			var file_path = "res://data/creatures/" + file_name
-			var json_text = FileAccess.get_file_as_string(file_path)
-			var json = JSON.new()
-
-			var parse_result = json.parse(json_text)
-			if parse_result == OK:
-				var data = json.data
-				if data.has("species_id"):
-					creature_data[data.species_id] = data
-					print("DataManager: Loaded creature: ", data.species_id)
-				else:
-					print("DataManager: WARNING - Creature data missing species_id: ", file_name)
-			else:
-				print("DataManager: ERROR - Failed to parse JSON: ", file_name)
-				print("  Error: ", json.get_error_message())
-
-		file_name = dir.get_next()
-
-	dir.list_dir_end()
-	return true
+	var result: Dictionary = _load_data_directory("res://data/creatures/", "species_id", "creature")
+	creature_data = result["data"]
+	return result["success"]
 
 ## Load ability data from JSON files
 func load_ability_data() -> bool:
-	var dir = DirAccess.open("res://data/abilities/")
-	if not dir:
-		print("DataManager: Failed to open abilities directory")
-		return false
-
-	dir.list_dir_begin()
-	var file_name = dir.get_next()
-
-	while file_name != "":
-		if file_name.ends_with(".json"):
-			var file_path = "res://data/abilities/" + file_name
-			var json_text = FileAccess.get_file_as_string(file_path)
-			var json = JSON.new()
-
-			var parse_result = json.parse(json_text)
-			if parse_result == OK:
-				var data = json.data
-				if data.has("ability_id"):
-					ability_data[data.ability_id] = data
-					print("DataManager: Loaded ability: ", data.ability_id)
-				else:
-					print("DataManager: WARNING - Ability data missing ability_id: ", file_name)
-			else:
-				print("DataManager: ERROR - Failed to parse JSON: ", file_name)
-				print("  Error: ", json.get_error_message())
-
-		file_name = dir.get_next()
-
-	dir.list_dir_end()
-	return true
+	var result: Dictionary = _load_data_directory("res://data/abilities/", "ability_id", "ability")
+	ability_data = result["data"]
+	return result["success"]
 
 ## Load region data from JSON files
 func load_region_data() -> bool:
-	var dir = DirAccess.open("res://data/regions/")
-	if not dir:
-		print("DataManager: Failed to open regions directory")
-		return false
+	var result: Dictionary = _load_data_directory("res://data/regions/", "region_id", "region")
+	region_data = result["data"]
+	return result["success"]
 
+func _load_data_directory(path: String, id_field: String, category: String) -> Dictionary:
+	var loaded_data: Dictionary = {}
+	var dir := DirAccess.open(path)
+	if dir == null:
+		print("DataManager: Failed to open ", category, " directory: ", path)
+		return {"success": false, "data": loaded_data}
+
+	var has_errors := false
+	var json_file_count := 0
 	dir.list_dir_begin()
-	var file_name = dir.get_next()
+	var file_name := dir.get_next()
 
 	while file_name != "":
 		if file_name.ends_with(".json"):
-			var file_path = "res://data/regions/" + file_name
-			var json_text = FileAccess.get_file_as_string(file_path)
-			var json = JSON.new()
+			json_file_count += 1
+			var file_path: String = path + file_name
+			var json := JSON.new()
+			var parse_result: Error = json.parse(FileAccess.get_file_as_string(file_path))
 
-			var parse_result = json.parse(json_text)
-			if parse_result == OK:
-				var data = json.data
-				if data.has("region_id"):
-					region_data[data.region_id] = data
-					print("DataManager: Loaded region: ", data.region_id)
-				else:
-					print("DataManager: WARNING - Region data missing region_id: ", file_name)
+			if parse_result != OK:
+				print("DataManager: ERROR - Failed to parse ", file_path, ": ", json.get_error_message())
+				has_errors = true
+			elif typeof(json.data) != TYPE_DICTIONARY:
+				print("DataManager: ERROR - Expected a JSON object in ", file_path)
+				has_errors = true
 			else:
-				print("DataManager: ERROR - Failed to parse JSON: ", file_name)
-				print("  Error: ", json.get_error_message())
+				var data: Dictionary = json.data
+				var item_id: Variant = data.get(id_field, "")
+				if typeof(item_id) != TYPE_STRING or item_id.is_empty():
+					print("DataManager: ERROR - ", file_path, " is missing a valid ", id_field)
+					has_errors = true
+				elif loaded_data.has(item_id):
+					print("DataManager: ERROR - Duplicate ", id_field, " '", item_id, "' in ", file_path)
+					has_errors = true
+				else:
+					loaded_data[item_id] = data
+					print("DataManager: Loaded ", category, ": ", item_id)
 
 		file_name = dir.get_next()
 
 	dir.list_dir_end()
-	return true
+	if json_file_count == 0:
+		print("DataManager: ERROR - No JSON files found in ", path)
+		has_errors = true
+
+	return {"success": not has_errors and not loaded_data.is_empty(), "data": loaded_data}
 
 ## Get creature data by species ID
 func get_creature(species_id: String) -> Dictionary:

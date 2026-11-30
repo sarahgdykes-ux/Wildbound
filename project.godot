@@ -33,6 +33,10 @@ window/size/viewport_height=720
 window/size/mode=2
 window/stretch/mode="canvas_items"
 
+[dotnet]
+
+project/assembly_name="Wildbound"
+
 [input]
 
 move_left={

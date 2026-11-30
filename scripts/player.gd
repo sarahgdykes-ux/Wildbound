@@ -8,6 +8,11 @@ const INTERACTION_DISTANCE = 60.0
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	if _is_dialogue_active() or _is_encounter_active() or _is_battle_active():
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
 	# Get the input direction
 	var direction := Vector2.ZERO
 
@@ -33,10 +38,23 @@ func _physics_process(_delta: float) -> void:
 	# Move the character
 	move_and_slide()
 
-func _process(_delta: float) -> void:
-	# Check for interaction input
-	if Input.is_action_just_pressed("interact"):
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact") or event.is_echo():
+		return
+	if not _is_dialogue_active() and not _is_encounter_active() and not _is_battle_active():
 		_try_interact()
+
+func _is_dialogue_active() -> bool:
+	var dialogue_box = get_tree().get_first_node_in_group("dialogue_box")
+	return dialogue_box != null and dialogue_box.visible
+
+func _is_encounter_active() -> bool:
+	var encounter_ui: CanvasItem = get_tree().get_first_node_in_group("encounter_ui") as CanvasItem
+	return encounter_ui != null and encounter_ui.visible
+
+func _is_battle_active() -> bool:
+	var battle: CanvasItem = get_tree().get_first_node_in_group("battle_overlay") as CanvasItem
+	return battle != null and battle.visible
 
 func _try_interact():
 	# Use simple distance check for all interactables

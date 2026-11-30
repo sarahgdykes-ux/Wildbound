@@ -1,169 +1,220 @@
-[gd_scene load_steps=8 format=3 uid="uid://g7h8i9j0k1l2"]
+[gd_scene format=3 uid="uid://g7h8jaj0k1l2"]
 
 [ext_resource type="PackedScene" uid="uid://b2k3l4m5n6o7" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://d4e5f6g7h8ja" path="res://scenes/wall.tscn" id="2_wall"]
 [ext_resource type="PackedScene" uid="uid://f6g7h8jaj0k1" path="res://scenes/npc.tscn" id="3_npc"]
-[ext_resource type="Script" path="res://scripts/bramblewick_village.gd" id="4_village"]
-[ext_resource type="PackedScene" uid="uid://i9j0k1l2m3n4" path="res://scenes/dialogue_box.tscn" id="5_dialogue"]
+[ext_resource type="Script" uid="uid://bg70bql13n2v2" path="res://scripts/bramblewick_village.gd" id="4_village"]
+[ext_resource type="PackedScene" uid="uid://jaj0k1l2m3n4" path="res://scenes/dialogue_box.tscn" id="5_dialogue"]
 [ext_resource type="PackedScene" uid="uid://k1l2m3n4o5p6" path="res://scenes/door.tscn" id="6_door"]
 [ext_resource type="PackedScene" uid="uid://l2m3n4o5p6q7" path="res://scenes/item.tscn" id="7_item"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(64, 64)
 
-[node name="BramblewickVillage" type="Node2D"]
+[node name="BramblewickVillage" type="Node2D" unique_id=888115422]
 script = ExtResource("4_village")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(640, 400)
+[node name="Player" parent="." unique_id=1748763299 instance=ExtResource("1_player")]
 z_index = 10
+position = Vector2(640, 400)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
-position_smoothing_enabled = true
-position_smoothing_speed = 5.0
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1384416668]
 limit_smoothed = true
-enabled = true
+position_smoothing_enabled = true
 
-[node name="DialogueBox" parent="." instance=ExtResource("5_dialogue")]
+[node name="QuestHUD" type="CanvasLayer" parent="." unique_id=404543309]
+layer = 5
 
-[node name="Ground" type="ColorRect" parent="."]
+[node name="ObjectivePanel" type="PanelContainer" parent="QuestHUD" unique_id=1435568784]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 424.0
+offset_bottom = 104.0
+
+[node name="ObjectiveLabel" type="Label" parent="QuestHUD/ObjectivePanel" unique_id=599763440]
+custom_minimum_size = Vector2(376, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "OBJECTIVE
+Talk to the village guide."
+autowrap_mode = 2
+
+[node name="Ground" type="ColorRect" parent="." unique_id=1383757056]
 offset_left = -1000.0
 offset_top = -1000.0
 offset_right = 2280.0
 offset_bottom = 1440.0
 color = Color(0.3, 0.5, 0.3, 1)
 
-[node name="VillageWalls" type="Node2D" parent="."]
+[node name="VillageWalls" type="Node2D" parent="." unique_id=1190174499]
 
-[node name="WallTop" parent="VillageWalls" instance=ExtResource("2_wall")]
+[node name="WallTop" parent="VillageWalls" unique_id=654250267 instance=ExtResource("2_wall")]
 position = Vector2(640, 50)
 scale = Vector2(20, 1)
 
-[node name="WallBottom" parent="VillageWalls" instance=ExtResource("2_wall")]
+[node name="WallBottom" parent="VillageWalls" unique_id=30729638 instance=ExtResource("2_wall")]
 position = Vector2(640, 750)
 scale = Vector2(20, 1)
 
-[node name="WallLeft" parent="VillageWalls" instance=ExtResource("2_wall")]
+[node name="WallLeft" parent="VillageWalls" unique_id=24825186 instance=ExtResource("2_wall")]
 position = Vector2(100, 400)
 scale = Vector2(1, 12)
 
-[node name="WallRight" parent="VillageWalls" instance=ExtResource("2_wall")]
-position = Vector2(1180, 400)
-scale = Vector2(1, 12)
+[node name="WallRight" parent="VillageWalls" unique_id=107281535 instance=ExtResource("2_wall")]
+position = Vector2(1180, 176)
+scale = Vector2(1, 5)
 
-[node name="Buildings" type="Node2D" parent="."]
+[node name="WallRightLower" type="StaticBody2D" parent="VillageWalls" unique_id=501660016 instance=ExtResource("2_wall")]
+position = Vector2(1180, 624)
+scale = Vector2(1, 5)
+collision_layer = 16
+collision_mask = 0
 
-[node name="PlayerHome" type="StaticBody2D" parent="Buildings"]
+[node name="Buildings" type="Node2D" parent="." unique_id=241884006]
+
+[node name="PlayerHome" type="StaticBody2D" parent="Buildings" unique_id=1722963678]
 position = Vector2(230, 330)
 collision_layer = 16
 collision_mask = 0
 
-[node name="PlayerHomeCollision" type="CollisionShape2D" parent="Buildings/PlayerHome"]
+[node name="PlayerHomeCollision" type="CollisionShape2D" parent="Buildings/PlayerHome" unique_id=1633550863]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="PlayerHomeVisual" type="ColorRect" parent="Buildings"]
+[node name="PlayerHomeVisual" type="ColorRect" parent="Buildings" unique_id=102288123]
 offset_left = 180.0
 offset_top = 280.0
 offset_right = 280.0
 offset_bottom = 380.0
 color = Color(0.4, 0.3, 0.2, 1)
 
-[node name="Sanctuary" type="StaticBody2D" parent="Buildings"]
+[node name="Sanctuary" type="StaticBody2D" parent="Buildings" unique_id=294626937]
 position = Vector2(515, 340)
 collision_layer = 16
 collision_mask = 0
 
-[node name="SanctuaryCollision" type="CollisionShape2D" parent="Buildings/Sanctuary"]
+[node name="SanctuaryCollision" type="CollisionShape2D" parent="Buildings/Sanctuary" unique_id=1031236843]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="SanctuaryVisual" type="ColorRect" parent="Buildings"]
+[node name="SanctuaryVisual" type="ColorRect" parent="Buildings" unique_id=2110834867]
 offset_left = 450.0
 offset_top = 280.0
 offset_right = 580.0
 offset_bottom = 400.0
 color = Color(0.3, 0.3, 0.5, 1)
 
-[node name="Shop" type="StaticBody2D" parent="Buildings"]
+[node name="Shop" type="StaticBody2D" parent="Buildings" unique_id=1853873419]
 position = Vector2(760, 330)
 collision_layer = 16
 collision_mask = 0
 
-[node name="ShopCollision" type="CollisionShape2D" parent="Buildings/Shop"]
+[node name="ShopCollision" type="CollisionShape2D" parent="Buildings/Shop" unique_id=685422552]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="ShopVisual" type="ColorRect" parent="Buildings"]
+[node name="ShopVisual" type="ColorRect" parent="Buildings" unique_id=1710106239]
 offset_left = 700.0
 offset_top = 280.0
 offset_right = 820.0
 offset_bottom = 380.0
 color = Color(0.5, 0.4, 0.3, 1)
 
-[node name="TrainingGrounds" type="StaticBody2D" parent="Buildings"]
+[node name="TrainingGrounds" type="StaticBody2D" parent="Buildings" unique_id=159157246]
 position = Vector2(1025, 340)
 collision_layer = 16
 collision_mask = 0
 
-[node name="TrainingGroundsCollision" type="CollisionShape2D" parent="Buildings/TrainingGrounds"]
+[node name="TrainingGroundsCollision" type="CollisionShape2D" parent="Buildings/TrainingGrounds" unique_id=1568061760]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="TrainingGroundsVisual" type="ColorRect" parent="Buildings"]
+[node name="TrainingGroundsVisual" type="ColorRect" parent="Buildings" unique_id=318176891]
 offset_left = 950.0
 offset_top = 280.0
 offset_right = 1100.0
 offset_bottom = 400.0
 color = Color(0.4, 0.4, 0.4, 1)
 
-[node name="ElderHome" type="StaticBody2D" parent="Buildings"]
+[node name="ElderHome" type="StaticBody2D" parent="Buildings" unique_id=1904760465]
 position = Vector2(460, 200)
 collision_layer = 16
 collision_mask = 0
 
-[node name="ElderHomeCollision" type="CollisionShape2D" parent="Buildings/ElderHome"]
+[node name="ElderHomeCollision" type="CollisionShape2D" parent="Buildings/ElderHome" unique_id=1459691328]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="ElderHomeVisual" type="ColorRect" parent="Buildings"]
+[node name="ElderHomeVisual" type="ColorRect" parent="Buildings" unique_id=1417881941]
 offset_left = 400.0
 offset_top = 150.0
 offset_right = 520.0
 offset_bottom = 250.0
 color = Color(0.5, 0.3, 0.3, 1)
 
-[node name="Doors" type="Node2D" parent="."]
+[node name="Doors" type="Node2D" parent="." unique_id=181009971]
 
-[node name="PlayerHomeDoor" parent="Doors" instance=ExtResource("6_door")]
+[node name="PlayerHomeDoor" parent="Doors" unique_id=1455312686 instance=ExtResource("6_door")]
 position = Vector2(230, 380)
 
-[node name="SanctuaryDoor" parent="Doors" instance=ExtResource("6_door")]
+[node name="SanctuaryDoor" parent="Doors" unique_id=1675895795 instance=ExtResource("6_door")]
 position = Vector2(515, 400)
 
-[node name="ShopDoor" parent="Doors" instance=ExtResource("6_door")]
+[node name="ShopDoor" parent="Doors" unique_id=1007456808 instance=ExtResource("6_door")]
 position = Vector2(760, 380)
 
-[node name="TrainingGroundsDoor" parent="Doors" instance=ExtResource("6_door")]
+[node name="TrainingGroundsDoor" parent="Doors" unique_id=2143165326 instance=ExtResource("6_door")]
 position = Vector2(1025, 400)
 
-[node name="ElderHomeDoor" parent="Doors" instance=ExtResource("6_door")]
+[node name="ElderHomeDoor" parent="Doors" unique_id=2025412704 instance=ExtResource("6_door")]
 position = Vector2(460, 250)
 
-[node name="VillageGuide" parent="." instance=ExtResource("3_npc")]
+[node name="VillageGuide" parent="." unique_id=1489993336 instance=ExtResource("3_npc")]
 position = Vector2(640, 500)
 
-[node name="Items" type="Node2D" parent="."]
+[node name="Items" type="Node2D" parent="." unique_id=1668812138]
 
-[node name="ForestBerries" parent="Items" instance=ExtResource("7_item")]
+[node name="ForestBerries" parent="Items" unique_id=251167374 instance=ExtResource("7_item")]
 position = Vector2(300, 450)
 
-[node name="GoldCoin" parent="Items" instance=ExtResource("7_item")]
+[node name="GoldCoin" parent="Items" unique_id=1985193507 instance=ExtResource("7_item")]
 position = Vector2(900, 550)
 
-[node name="WoodsExit" type="Area2D" parent="."]
-position = Vector2(1180, 400)
+[node name="WoodsExit" type="Area2D" parent="." unique_id=2116850135]
+position = Vector2(1120, 400)
 
-[node name="WoodsExitShape" type="CollisionShape2D" parent="WoodsExit"]
+[node name="WoodsExitShape" type="CollisionShape2D" parent="WoodsExit" unique_id=786939363]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="VillageExit" type="Area2D" parent="."]
+[node name="VillageExit" type="Area2D" parent="." unique_id=493232212]
 position = Vector2(100, 400)
 
-[node name="VillageExitShape" type="CollisionShape2D" parent="VillageExit"]
+[node name="VillageExitShape" type="CollisionShape2D" parent="VillageExit" unique_id=908075747]
 shape = SubResource("RectangleShape2D_wall")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1666303251]
+layer = 10
+
+[node name="DialogueRoot" type="Control" parent="DialogueLayer" unique_id=1027435355]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueBox" parent="DialogueLayer/DialogueRoot" unique_id=1432802666 instance=ExtResource("5_dialogue")]
+layout_mode = 1
+
+[node name="WoodsEntranceSign" type="ColorRect" parent="." unique_id=1094517754]
+z_index = 2
+offset_left = 1088.0
+offset_top = 330.0
+offset_right = 1252.0
+offset_bottom = 368.0
+color = Color(0.15, 0.22, 0.13, 1)
+
+[node name="WoodsEntranceLabel" type="Label" parent="." unique_id=556079776]
+z_index = 3
+offset_left = 1094.0
+offset_top = 336.0
+offset_right = 1244.0
+offset_bottom = 362.0
+theme_override_font_sizes/font_size = 14
+text = "WOODS >>"

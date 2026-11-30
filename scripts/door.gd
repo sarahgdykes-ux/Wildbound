@@ -24,14 +24,6 @@ func _process(_delta: float) -> void:
 		var distance = global_position.distance_to(player.global_position)
 		label.visible = distance < 60.0
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
-		var player = get_tree().get_first_node_in_group("player")
-		if player:
-			var distance = global_position.distance_to(player.global_position)
-			if distance < 60.0:
-				interact()
-
 func interact() -> void:
 	if is_open:
 		close_door()

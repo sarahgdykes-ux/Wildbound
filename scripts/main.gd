@@ -22,23 +22,6 @@ func _on_data_loaded():
 	print("  Abilities available: ", DataManager.get_all_ability_ids())
 	print("  Regions available: ", DataManager.get_all_region_ids())
 
-	# Test loading specific data
-	var mosskit = DataManager.get_creature("mosskit")
-	if not mosskit.is_empty():
-		print("Main: Successfully loaded Mosskit data")
-
-	# Create test creature instance
-	var test_creature = CreatureInstance.new()
-	test_creature.initialize(mosskit)
-	test_creature.creature_id = "mosskit_test_001"
-	print("Main: Created test creature instance")
-	print("  HP: ", test_creature.get_max_hp())
-	print("  Level: ", test_creature.level)
-
-	# Add to party
-	PartyManager.add_creature(test_creature)
-	print("Main: Added creature to party")
-
 	# Load Bramblewick Village (deferred to avoid scene tree conflicts)
 	call_deferred("_load_village_scene")
 

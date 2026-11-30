@@ -1,143 +1,175 @@
-[gd_scene load_steps=10 format=3 uid="uid://h8i9j0k1l2m3"]
+[gd_scene format=3 uid="uid://h8jaj0k1l2m3"]
 
 [ext_resource type="PackedScene" uid="uid://b2k3l4m5n6o7" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" uid="uid://d4e5f6g7h8ja" path="res://scenes/wall.tscn" id="2_wall"]
-[ext_resource type="PackedScene" uid="uid://f6g7h8jaj0k1" path="res://scenes/npc.tscn" id="3_npc"]
-[ext_resource type="Script" path="res://scripts/whispering_woods.gd" id="5_woods"]
-[ext_resource type="PackedScene" uid="uid://i9j0k1l2m3n4" path="res://scenes/dialogue_box.tscn" id="6_dialogue"]
+[ext_resource type="Script" uid="uid://ggtytel4xfcu" path="res://scripts/whispering_woods.gd" id="5_woods"]
+[ext_resource type="PackedScene" uid="uid://jaj0k1l2m3n4" path="res://scenes/dialogue_box.tscn" id="6_dialogue"]
 [ext_resource type="PackedScene" uid="uid://j0k1l2m3n4o5" path="res://scenes/creature_sprite.tscn" id="7_creature"]
 [ext_resource type="PackedScene" uid="uid://l2m3n4o5p6q7" path="res://scenes/item.tscn" id="8_item"]
 [ext_resource type="PackedScene" uid="uid://m3n4o5p6q7r8" path="res://scenes/breakable_wall.tscn" id="9_breakable"]
-[ext_resource type="PackedScene" uid="uid://n4o5p6q7r8s9" path="res://scenes/water.tscn" id="10_water"]
-[ext_resource type="PackedScene" uid="uid://q7r8s9t0u1v2" path="res://scenes/encounter_ui.tscn" id="11_encounter"]
+[ext_resource type="PackedScene" uid="uid://n4o5p6q7r8ta" path="res://scenes/water.tscn" id="10_water"]
+[ext_resource type="PackedScene" uid="uid://q7r8tat0u1v2" path="res://scenes/encounter_ui.tscn" id="11_encounter"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(64, 64)
 
-[node name="WhisperingWoods" type="Node2D"]
+[node name="WhisperingWoods" type="Node2D" unique_id=1664801951]
 script = ExtResource("5_woods")
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(200, 400)
+[node name="Player" parent="." unique_id=69014131 instance=ExtResource("1_player")]
 z_index = 10
+position = Vector2(200, 400)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
-position_smoothing_enabled = true
-position_smoothing_speed = 5.0
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1766977015]
 limit_smoothed = true
-enabled = true
+position_smoothing_enabled = true
 
-[node name="DialogueBox" parent="." instance=ExtResource("6_dialogue")]
+[node name="DialogueBox" parent="." unique_id=687834134 instance=ExtResource("6_dialogue")]
 
-[node name="EncounterUI" parent="." instance=ExtResource("11_encounter")]
-
-[node name="Ground" type="ColorRect" parent="."]
+[node name="Ground" type="ColorRect" parent="." unique_id=313260447]
 offset_left = -1000.0
 offset_top = -1000.0
 offset_right = 2280.0
 offset_bottom = 1440.0
 color = Color(0.2, 0.4, 0.2, 1)
 
-[node name="ForestWalls" type="Node2D" parent="."]
+[node name="ForestWalls" type="Node2D" parent="." unique_id=1506789995]
 
-[node name="WallTop" parent="ForestWalls" instance=ExtResource("2_wall")]
+[node name="WallTop" parent="ForestWalls" unique_id=1791237662 instance=ExtResource("2_wall")]
 position = Vector2(640, 50)
 scale = Vector2(20, 1)
 
-[node name="WallBottom" parent="ForestWalls" instance=ExtResource("2_wall")]
+[node name="WallBottom" parent="ForestWalls" unique_id=248490651 instance=ExtResource("2_wall")]
 position = Vector2(640, 750)
 scale = Vector2(20, 1)
 
-[node name="WallLeft" parent="ForestWalls" instance=ExtResource("2_wall")]
-position = Vector2(100, 400)
-scale = Vector2(1, 12)
-
-[node name="WallRight" parent="ForestWalls" instance=ExtResource("2_wall")]
+[node name="WallRight" parent="ForestWalls" unique_id=309572811 instance=ExtResource("2_wall")]
 position = Vector2(1180, 400)
 scale = Vector2(1, 12)
 
-[node name="Trees" type="Node2D" parent="."]
+[node name="WallLeftUpper" parent="ForestWalls" unique_id=104912223 instance=ExtResource("2_wall")]
+position = Vector2(100, 176)
+scale = Vector2(1, 5)
 
-[node name="Tree1" type="ColorRect" parent="Trees"]
+[node name="WallLeftLower" parent="ForestWalls" unique_id=1547113093 instance=ExtResource("2_wall")]
+position = Vector2(100, 624)
+scale = Vector2(1, 5)
+
+[node name="Trees" type="Node2D" parent="." unique_id=315382609]
+
+[node name="Tree1" type="ColorRect" parent="Trees" unique_id=288804220]
 offset_left = 280.0
 offset_top = 280.0
 offset_right = 320.0
 offset_bottom = 360.0
 color = Color(0.15, 0.3, 0.15, 1)
 
-[node name="Tree2" type="ColorRect" parent="Trees"]
+[node name="Tree2" type="ColorRect" parent="Trees" unique_id=742937931]
 offset_left = 450.0
 offset_top = 500.0
 offset_right = 490.0
 offset_bottom = 580.0
 color = Color(0.15, 0.3, 0.15, 1)
 
-[node name="Tree3" type="ColorRect" parent="Trees"]
+[node name="Tree3" type="ColorRect" parent="Trees" unique_id=1986919434]
 offset_left = 700.0
 offset_top = 300.0
 offset_right = 740.0
 offset_bottom = 380.0
 color = Color(0.15, 0.3, 0.15, 1)
 
-[node name="Tree4" type="ColorRect" parent="Trees"]
+[node name="Tree4" type="ColorRect" parent="Trees" unique_id=620780747]
 offset_left = 850.0
 offset_top = 550.0
 offset_right = 890.0
 offset_bottom = 630.0
 color = Color(0.15, 0.3, 0.15, 1)
 
-[node name="Tree5" type="ColorRect" parent="Trees"]
+[node name="Tree5" type="ColorRect" parent="Trees" unique_id=1165549978]
 offset_left = 550.0
 offset_top = 200.0
 offset_right = 590.0
 offset_bottom = 280.0
 color = Color(0.15, 0.3, 0.15, 1)
 
-[node name="HiddenClearing" type="ColorRect" parent="."]
+[node name="HiddenClearing" type="ColorRect" parent="." unique_id=394223238]
 offset_left = 400.0
 offset_top = 500.0
 offset_right = 500.0
 offset_bottom = 600.0
 color = Color(0.3, 0.5, 0.3, 1)
 
-[node name="Creatures" type="Node2D" parent="."]
+[node name="Creatures" type="Node2D" parent="." unique_id=2001793424]
 
-[node name="Mosskit1" parent="Creatures" instance=ExtResource("7_creature")]
+[node name="Mosskit1" parent="Creatures" unique_id=2134730623 instance=ExtResource("7_creature")]
 position = Vector2(350, 350)
 
-[node name="Mosskit2" parent="Creatures" instance=ExtResource("7_creature")]
+[node name="Mosskit2" parent="Creatures" unique_id=880045165 instance=ExtResource("7_creature")]
 position = Vector2(550, 250)
 
-[node name="Shroomble" parent="Creatures" instance=ExtResource("7_creature")]
+[node name="Shroomble" parent="Creatures" unique_id=1745101302 instance=ExtResource("7_creature")]
 position = Vector2(750, 400)
 
-[node name="Items" type="Node2D" parent="."]
+[node name="Items" type="Node2D" parent="." unique_id=1204597037]
 
-[node name="Mushroom" parent="Items" instance=ExtResource("8_item")]
+[node name="Mushroom" parent="Items" unique_id=1233785155 instance=ExtResource("8_item")]
 position = Vector2(300, 600)
 
-[node name="Herb" parent="Items" instance=ExtResource("8_item")]
+[node name="Herb" parent="Items" unique_id=615043079 instance=ExtResource("8_item")]
 position = Vector2(600, 200)
 
-[node name="Crystal" parent="Items" instance=ExtResource("8_item")]
+[node name="Crystal" parent="Items" unique_id=907523408 instance=ExtResource("8_item")]
 position = Vector2(850, 350)
 
-[node name="Obstacles" type="Node2D" parent="."]
+[node name="Obstacles" type="Node2D" parent="." unique_id=2050329555]
 
-[node name="BreakableWall" parent="Obstacles" instance=ExtResource("9_breakable")]
+[node name="BreakableWall" parent="Obstacles" unique_id=54384800 instance=ExtResource("9_breakable")]
 position = Vector2(480, 470)
 
-[node name="WaterPond" parent="Obstacles" instance=ExtResource("10_water")]
+[node name="WaterPond" parent="Obstacles" unique_id=269098611 instance=ExtResource("10_water")]
 position = Vector2(450, 600)
 
-[node name="VillageExit" type="Area2D" parent="."]
-position = Vector2(100, 400)
+[node name="VillageExit" type="Area2D" parent="." unique_id=1224022861]
+position = Vector2(112, 400)
 
-[node name="VillageExitShape" type="CollisionShape2D" parent="VillageExit"]
+[node name="VillageExitShape" type="CollisionShape2D" parent="VillageExit" unique_id=458635462]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="RuinsExit" type="Area2D" parent="."]
+[node name="RuinsExit" type="Area2D" parent="." unique_id=333399620]
 position = Vector2(1180, 400)
 
-[node name="RuinsExitShape" type="CollisionShape2D" parent="RuinsExit"]
+[node name="RuinsExitShape" type="CollisionShape2D" parent="RuinsExit" unique_id=1886743939]
 shape = SubResource("RectangleShape2D_wall")
+
+[node name="VillageSign" type="ColorRect" parent="." unique_id=550238552]
+offset_left = 136.0
+offset_top = 438.0
+offset_right = 256.0
+offset_bottom = 470.0
+color = Color(0.20784314, 0.1764706, 0.13725491, 1)
+
+[node name="Label" type="Label" parent="VillageSign" unique_id=942273249]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 116.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.95686275, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/font_size = 16
+text = "VILLAGE <<"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1732166303]
+
+[node name="EncounterUI" parent="HUDLayer" unique_id=1438491962 instance=ExtResource("11_encounter")]
+
+[node name="PartyCount" type="Label" parent="HUDLayer" unique_id=207612450]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 244.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.04, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "Party: 0/4"

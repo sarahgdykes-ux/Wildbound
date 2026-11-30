@@ -3,8 +3,9 @@ extends Node2D
 ## Bramblewick Village scene
 ## Starting settlement and hub for the player
 
-@onready var dialogue_box = $DialogueBox
+@onready var dialogue_box = $DialogueLayer/DialogueRoot/DialogueBox
 @onready var village_guide = $VillageGuide
+@onready var objective_label: Label = $QuestHUD/ObjectivePanel/ObjectiveLabel
 
 func _ready():
 	print("BramblewickVillage: Village loaded")
@@ -35,7 +36,7 @@ func _on_woods_exit_entered(body: Node2D):
 		print("BramblewickVillage: Player exiting to Whispering Woods")
 		# TODO: Save player position
 		# TODO: Transition to Whispering Woods
-		get_tree().change_scene_to_file("res://scenes/whispering_woods.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/whispering_woods.tscn")
 
 func _on_village_exit_entered(body: Node2D):
 	if body.is_in_group("player"):
@@ -43,13 +44,11 @@ func _on_village_exit_entered(body: Node2D):
 		# TODO: Future expansion area
 
 func _on_guide_dialogue():
+	objective_label.text = "OBJECTIVE\nFind a Mosskit in the Whispering Woods."
 	var dialogue_lines = [
 		"Welcome to Bramblewick Village, traveler!",
-		"I am the village guide. I can help you get started on your journey.",
-		"To the east lies the Whispering Woods, where you'll find wild creatures.",
-		"Press E or Space to interact with people and objects.",
-		"Try collecting the items scattered around the village!",
-		"Good luck on your adventure!"
+		"Mosskits have been seen in the Whispering Woods to the east.",
+		"Head there and find one. Come back and tell me what you discover."
 	]
 	dialogue_box.start_dialogue("Village Guide", dialogue_lines)
 

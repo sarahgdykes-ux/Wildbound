@@ -27,6 +27,7 @@ var is_player_turn: bool = true
 var battle_active: bool = false
 
 func _ready():
+	add_to_group("battle_overlay")
 	attack_button.pressed.connect(_on_attack)
 	ability_button.pressed.connect(_on_ability)
 	switch_button.pressed.connect(_on_switch)

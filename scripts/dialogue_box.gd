@@ -22,13 +22,14 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
+	if event.is_echo():
+		return
 
 	if event.is_action_pressed("interact") or event.is_action_pressed("move_down"):
+		get_viewport().set_input_as_handled()
 		if is_typing:
-			# Skip typing animation
 			_finish_typing()
 		elif can_continue:
-			# Continue to next line
 			advance_dialogue()
 
 ## Start a new dialogue
@@ -43,11 +44,16 @@ func start_dialogue(speaker: String, lines: Array) -> void:
 
 ## Type out the current line with animation
 func _type_line(text: String) -> void:
+	var line_index := current_line
 	is_typing = true
 	dialogue_label.text = ""
+	continue_label.text = "Press Space to finish"
+	continue_label.visible = true
 	for i in range(text.length()):
 		dialogue_label.text += text[i]
 		await get_tree().create_timer(typing_speed).timeout
+		if current_line != line_index or not is_typing:
+			return
 	_finish_typing()
 
 ## Finish typing animation immediately
@@ -55,6 +61,7 @@ func _finish_typing() -> void:
 	is_typing = false
 	dialogue_label.text = dialogue_lines[current_line]
 	can_continue = true
+	continue_label.text = "Press Space to continue"
 	continue_label.visible = true
 
 ## Advance to the next dialogue line
