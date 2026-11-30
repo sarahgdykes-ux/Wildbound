@@ -1,0 +1,9 @@
+{
+  "item_id": "forest_berries",
+  "name": "Forest Berries",
+  "type": "taming",
+  "description": "Sweet berries that wild creatures love. Used for trust-based taming.",
+  "rarity": "common",
+  "stackable": true,
+  "value": 10
+}

@@ -25,6 +25,10 @@ var player_creature: CreatureInstance = null
 var enemy_creature: CreatureInstance = null
 var is_player_turn: bool = true
 var battle_active: bool = false
+var player_party: Array = []
+var current_party_index: int = 0
+var battle_log_lines: Array = []
+const MAX_LOG_LINES = 6
 
 func _ready():
 	add_to_group("battle_overlay")
@@ -36,6 +40,10 @@ func _ready():
 
 func start_battle(player_creature: CreatureInstance, enemy_data: Dictionary) -> void:
 	self.player_creature = player_creature
+	
+	# Get player's full party
+	player_party = PartyManager.get_party()
+	current_party_index = 0
 	
 	# Create enemy instance
 	self.enemy_creature = CreatureInstance.new()
@@ -101,8 +109,25 @@ func _on_switch():
 	if not is_player_turn or not battle_active:
 		return
 	
-	# Simplified: just skip turn for now
-	add_log("Switched creatures!")
+	# Find available party members
+	var available_indices = []
+	for i in range(player_party.size()):
+		if i != current_party_index and not player_party[i].is_fainted():
+			available_indices.append(i)
+	
+	if available_indices.is_empty():
+		add_log("No other creatures available!")
+		return
+	
+	# Switch to next available creature (simple for MVP)
+	var next_index = available_indices[0]
+	current_party_index = next_index
+	player_creature = player_party[current_party_index]
+	
+	player_name.text = player_creature.species_id.capitalize()
+	update_hp_bars()
+	add_log("Switched to " + player_creature.species_id.capitalize() + "!")
+	
 	is_player_turn = false
 	await get_tree().create_timer(1.0).timeout
 	enemy_turn()
@@ -136,7 +161,14 @@ func calculate_damage(attacker: CreatureInstance, defender: CreatureInstance, mu
 	return max(1, final_damage)
 
 func add_log(text: String) -> void:
-	battle_log.text = text
+	battle_log_lines.append(text)
+	if battle_log_lines.size() > MAX_LOG_LINES:
+		battle_log_lines.pop_front()
+	
+	var log_text = ""
+	for line in battle_log_lines:
+		log_text += line + "\n"
+	battle_log.text = log_text.strip_edges()
 
 func end_battle(result: String) -> void:
 	battle_active = false
@@ -171,3 +203,6 @@ func end_battle(result: String) -> void:
 	await get_tree().create_timer(2.0).timeout
 	visible = false
 	queue_free()  # Free the battle scene
+	
+	# Auto-save after battle
+	SaveManager.auto_save()

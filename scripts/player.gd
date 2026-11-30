@@ -6,6 +6,15 @@ extends CharacterBody2D
 const SPEED = 200.0
 const INTERACTION_DISTANCE = 60.0
 
+var save_menu: Control = null
+
+func _ready():
+	# Load save menu
+	var save_menu_scene = load("res://scenes/save_menu.tscn")
+	save_menu = save_menu_scene.instantiate()
+	get_tree().root.add_child(save_menu)
+	save_menu.visible = false
+
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
 	if _is_dialogue_active() or _is_encounter_active() or _is_battle_active():
@@ -39,9 +48,17 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Handle menu/escape key for save menu
+	if event.is_action_pressed("menu"):
+		if save_menu and not save_menu.visible:
+			save_menu.show_menu()
+		elif save_menu and save_menu.visible:
+			save_menu.hide_menu()
+		return
+	
 	if not event.is_action_pressed("interact") or event.is_echo():
 		return
-	if not _is_dialogue_active() and not _is_encounter_active() and not _is_battle_active():
+	if not _is_dialogue_active() and not _is_encounter_active() and not _is_battle_active() and not (save_menu and save_menu.visible):
 		_try_interact()
 
 func _is_dialogue_active() -> bool:

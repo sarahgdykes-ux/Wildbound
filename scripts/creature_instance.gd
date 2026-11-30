@@ -97,6 +97,24 @@ func meets_evolution_requirements(requirements: Dictionary) -> bool:
 			if current < required:
 				return false
 	
+	# Check fire victories
+	if requirements.has("fire_victories"):
+		# For MVP, this is not tracked yet, so skip this check
+		# TODO: Implement battle type tracking
+		pass
+	
+	# Check HP remaining average
+	if requirements.has("hp_remaining_avg"):
+		# For MVP, this is not tracked yet, so skip this check
+		# TODO: Implement HP remaining tracking
+		pass
+	
+	# Check defeated by fire
+	if requirements.has("defeated_by_fire"):
+		# For MVP, this is not tracked yet, so skip this check
+		# TODO: Implement defeat type tracking
+		pass
+	
 	return true
 
 ## Evolve creature

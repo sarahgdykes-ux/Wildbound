@@ -27,7 +27,10 @@ func interact() -> void:
 
 	is_collected = true
 	print("Item: Collected ", item_name)
+	
+	# Add to inventory
+	InventoryManager.add_item(item_id, 1)
+	
 	emit_signal("item_collected", item_id)
 	visible = false
-	# TODO: Add to player inventory
 	# TODO: Play pickup animation

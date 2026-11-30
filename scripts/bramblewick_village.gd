@@ -30,6 +30,13 @@ func _ready():
 	# Set up items
 	for item in $Items.get_children():
 		item.item_collected.connect(_on_item_collected)
+		# Set item IDs based on node name
+		if item.name == "ForestBerries":
+			item.item_id = "forest_berries"
+			item.item_name = "Forest Berries"
+		elif item.name == "GoldCoin":
+			item.item_id = "gold_coin"
+			item.item_name = "Gold Coin"
 
 func _on_woods_exit_entered(body: Node2D):
 	if body.is_in_group("player"):

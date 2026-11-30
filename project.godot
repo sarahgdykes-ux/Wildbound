@@ -25,6 +25,8 @@ config/icon="res://icon.svg"
 DataManager="*res://autoload/data_manager.gd"
 PartyManager="*res://autoload/party_manager.gd"
 SanctuaryManager="*res://autoload/sanctuary_manager.gd"
+SaveManager="*res://autoload/save_manager.gd"
+InventoryManager="*res://autoload/inventory_manager.gd"
 
 [display]
 

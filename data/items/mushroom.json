@@ -1,0 +1,10 @@
+{
+  "item_id": "mushroom",
+  "name": "Mushroom",
+  "type": "consumable",
+  "description": "A healing mushroom that restores 20 HP to a creature.",
+  "rarity": "common",
+  "stackable": true,
+  "value": 15,
+  "heal_amount": 20
+}

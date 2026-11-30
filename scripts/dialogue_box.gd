@@ -3,6 +3,7 @@ extends Control
 ## Dialogue Box UI
 ## Displays dialogue with typing effect and continues on input
 
+signal dialogue_started
 signal dialogue_finished
 
 @onready var speaker_label: Label = $Panel/SpeakerLabel
@@ -40,6 +41,8 @@ func start_dialogue(speaker: String, lines: Array) -> void:
 	visible = true
 	can_continue = false
 	continue_label.visible = false
+	add_to_group("dialogue_box")
+	emit_signal("dialogue_started")
 	_type_line(dialogue_lines[current_line])
 
 ## Type out the current line with animation

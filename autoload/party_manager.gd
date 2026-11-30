@@ -20,9 +20,11 @@ func add_creature(creature: CreatureInstance) -> bool:
 		print("PartyManager: Party is full!")
 		return false
 
-	if party.has(creature):
-		print("PartyManager: Creature already in party!")
-		return false
+	# Check for duplicate by creature_id
+	for existing_creature in party:
+		if existing_creature.creature_id == creature.creature_id:
+			print("PartyManager: Creature ID already in party!")
+			return false
 
 	party.append(creature)
 	print("PartyManager: Added ", creature.creature_id, " to party")
@@ -75,5 +77,11 @@ func swap_members(index1: int, index2: int) -> bool:
 
 ## Clear party
 func clear_party() -> void:
+	# Transfer all creatures to sanctuary before clearing
+	for creature in party:
+		if not SanctuaryManager.sanctuary.has(creature):
+			SanctuaryManager.add_creature(creature)
+	
 	party.clear()
 	emit_signal("party_changed")
+	print("PartyManager: Party cleared, creatures transferred to sanctuary")

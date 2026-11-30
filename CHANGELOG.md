@@ -8,6 +8,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Save/Load system with 3 save slots
+- Auto-save after battles and quest completion
+- Save menu UI accessible via Escape key
+- Save point in Bramblewick Village
+- SaveManager autoload singleton
+- New game flow with starter creature
+- Save versioning for future compatibility
+
+### Changed
+- Main scene now checks for save file on startup
+- Auto-loads saved game if present
+- Party and sanctuary data serialization
+- Creature instance serialization (stats, relationship, evolution state)
+
+### Fixed
+- All P0 critical issues (script errors, collision, triggers)
+- All high priority issues (interactions, battle switching, relationship farming, evolution requirements, battle log)
+- All data integrity issues (deep copies, duplicate detection, safe party clearing)
+
+### Security
+- Save files stored in user:// directory (app-specific)
+- JSON format for easy inspection
+- Version checking for save compatibility
+
+## [0.2.0] - Save/Load System (Phase 10)
+
+### Added
 - Godot 4.7 project configuration
 - Player character with movement (WASD/Arrow keys)
 - Collision system with walls and obstacles

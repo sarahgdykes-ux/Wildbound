@@ -136,6 +136,9 @@ func _on_guardian_battle_ended(result: String):
 func _complete_quest():
 	print("HollowRuins: Chapter One quest completed!")
 	# TODO: Add quest completion rewards
+	
+	# Auto-save after quest completion
+	SaveManager.auto_save()
 
 func _on_exit_entered(body: Node2D):
 	if body.is_in_group("player"):

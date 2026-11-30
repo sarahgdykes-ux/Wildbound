@@ -9,6 +9,8 @@ extends Node2D
 @onready var party_label = $PartyLabel
 
 var creature_sprites: Dictionary = {}
+var last_interaction_time: Dictionary = {}
+const INTERACTION_COOLDOWN: float = 60.0  # 60 seconds cooldown
 
 func _ready():
 	print("Sanctuary: Loaded")
@@ -85,10 +87,21 @@ func _show_creature_info(creature_id: String):
 			print("Sanctuary: Viewing ", creature.species_id)
 			print("  Level: ", creature.level)
 			print("  Relationship: ", creature.relationship, "(", creature.get_relationship_stage(), ")")
-			# Add relationship when viewing (with cooldown check could be added later)
-			if creature.relationship < 100:
+			
+			# Check cooldown
+			var current_time = Time.get_unix_time_from_system()
+			var last_time = last_interaction_time.get(creature_id, 0)
+			var time_since = current_time - last_time
+			
+			# Add relationship when viewing (with cooldown)
+			if time_since >= INTERACTION_COOLDOWN and creature.relationship < 100:
 				creature.add_relationship(5)
+				last_interaction_time[creature_id] = current_time
 				print("  Relationship +5 (viewing)")
+			elif time_since < INTERACTION_COOLDOWN:
+				var cooldown_remaining = int(INTERACTION_COOLDOWN - time_since)
+				print("  Relationship on cooldown (", cooldown_remaining, "s remaining)")
+			
 			# Transfer to party if party has space
 			if PartyManager.get_party_size() < PartyManager.MAX_PARTY_SIZE:
 				if SanctuaryManager.transfer_to_party(creature):

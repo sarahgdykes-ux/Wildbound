@@ -9,7 +9,7 @@ signal data_load_failed(error: String)
 var creature_data: Dictionary = {}
 var ability_data: Dictionary = {}
 var region_data: Dictionary = {}
-var quest_data: Dictionary = {}
+var item_data: Dictionary = {}
 
 var is_loaded: bool = false
 
@@ -40,6 +40,11 @@ func load_all_data() -> void:
 		error_occurred = true
 		error_message = "Failed to load region data"
 
+	# Load item data
+	if not load_item_data():
+		error_occurred = true
+		error_message = "Failed to load item data"
+
 	if error_occurred:
 		print("DataManager: ERROR - ", error_message)
 		emit_signal("data_load_failed", error_message)
@@ -49,6 +54,7 @@ func load_all_data() -> void:
 		print("  - Creatures: ", creature_data.size())
 		print("  - Abilities: ", ability_data.size())
 		print("  - Regions: ", region_data.size())
+		print("  - Items: ", item_data.size())
 		emit_signal("data_loaded")
 
 ## Load creature species data from JSON files
@@ -67,6 +73,12 @@ func load_ability_data() -> bool:
 func load_region_data() -> bool:
 	var result: Dictionary = _load_data_directory("res://data/regions/", "region_id", "region")
 	region_data = result["data"]
+	return result["success"]
+
+## Load item data from JSON files
+func load_item_data() -> bool:
+	var result: Dictionary = _load_data_directory("res://data/items/", "item_id", "item")
+	item_data = result["data"]
 	return result["success"]
 
 func _load_data_directory(path: String, id_field: String, category: String) -> Dictionary:
@@ -119,7 +131,8 @@ func _load_data_directory(path: String, id_field: String, category: String) -> D
 ## Get creature data by species ID
 func get_creature(species_id: String) -> Dictionary:
 	if creature_data.has(species_id):
-		return creature_data[species_id]
+		# Return a deep copy to prevent modification of original data
+		return creature_data[species_id].duplicate(true)
 	else:
 		print("DataManager: WARNING - Creature not found: ", species_id)
 		return {}
@@ -127,7 +140,8 @@ func get_creature(species_id: String) -> Dictionary:
 ## Get ability data by ability ID
 func get_ability(ability_id: String) -> Dictionary:
 	if ability_data.has(ability_id):
-		return ability_data[ability_id]
+		# Return a deep copy to prevent modification of original data
+		return ability_data[ability_id].duplicate(true)
 	else:
 		print("DataManager: WARNING - Ability not found: ", ability_id)
 		return {}
@@ -135,9 +149,17 @@ func get_ability(ability_id: String) -> Dictionary:
 ## Get region data by region ID
 func get_region(region_id: String) -> Dictionary:
 	if region_data.has(region_id):
-		return region_data[region_id]
+		return region_data[region_id].duplicate(true)
 	else:
 		print("DataManager: WARNING - Region not found: ", region_id)
+		return {}
+
+## Get item data by item ID
+func get_item(item_id: String) -> Dictionary:
+	if item_data.has(item_id):
+		return item_data[item_id].duplicate(true)
+	else:
+		print("DataManager: WARNING - Item not found: ", item_id)
 		return {}
 
 ## Get all creature IDs
@@ -151,3 +173,7 @@ func get_all_ability_ids() -> Array:
 ## Get all region IDs
 func get_all_region_ids() -> Array:
 	return region_data.keys()
+
+## Get all item IDs
+func get_all_item_ids() -> Array:
+	return item_data.keys()
