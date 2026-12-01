@@ -1,0 +1,9 @@
+{
+  "item_id": "crystal",
+  "name": "Magic Crystal",
+  "type": "key_item",
+  "description": "A glowing crystal used for unlocking ancient doors.",
+  "rarity": "rare",
+  "stackable": false,
+  "value": 50
+}

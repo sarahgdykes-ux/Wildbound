@@ -1,0 +1,10 @@
+{
+  "item_id": "herb",
+  "name": "Healing Herb",
+  "type": "consumable",
+  "description": "A medicinal herb that restores 15 HP to a creature.",
+  "rarity": "common",
+  "stackable": true,
+  "value": 12,
+  "heal_amount": 15
+}

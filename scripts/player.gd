@@ -7,6 +7,7 @@ const SPEED = 200.0
 const INTERACTION_DISTANCE = 60.0
 
 var save_menu: Control = null
+var inventory_ui: Control = null
 
 func _ready():
 	# Load save menu
@@ -14,6 +15,12 @@ func _ready():
 	save_menu = save_menu_scene.instantiate()
 	get_tree().root.add_child(save_menu)
 	save_menu.visible = false
+	
+	# Load inventory UI
+	var inventory_scene = load("res://scenes/inventory_ui.tscn")
+	inventory_ui = inventory_scene.instantiate()
+	get_tree().root.add_child(inventory_ui)
+	inventory_ui.visible = false
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
@@ -56,9 +63,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			save_menu.hide_menu()
 		return
 	
+	# Handle inventory key (I key)
+	if event.is_action_pressed("inventory"):
+		if inventory_ui:
+			if inventory_ui.visible:
+				inventory_ui.hide_inventory()
+			else:
+				inventory_ui.show_inventory()
+		return
+	
 	if not event.is_action_pressed("interact") or event.is_echo():
 		return
-	if not _is_dialogue_active() and not _is_encounter_active() and not _is_battle_active() and not (save_menu and save_menu.visible):
+	if not _is_dialogue_active() and not _is_encounter_active() and not _is_battle_active() and not (save_menu and save_menu.visible) and not (inventory_ui and inventory_ui.visible):
 		_try_interact()
 
 func _is_dialogue_active() -> bool:

@@ -30,6 +30,20 @@ func _ready():
 	encounter_ui.taming_failed.connect(_on_taming_failed)
 	PartyManager.party_changed.connect(_update_party_count)
 	_update_party_count()
+	
+	# Set up items
+	for item in $Items.get_children():
+		item.item_collected.connect(_on_item_collected)
+		# Set item IDs based on node name
+		if item.name == "Mushroom":
+			item.item_id = "mushroom"
+			item.item_name = "Mushroom"
+		elif item.name == "Herb":
+			item.item_id = "herb"
+			item.item_name = "Herb"
+		elif item.name == "Crystal":
+			item.item_id = "crystal"
+			item.item_name = "Crystal"
 
 func _update_party_count() -> void:
 	party_count_label.text = "Party: %d/%d" % [PartyManager.get_party_size(), PartyManager.MAX_PARTY_SIZE]
