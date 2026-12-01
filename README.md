@@ -137,7 +137,7 @@ See [CONVENTIONS.md](CONVENTIONS.md) for coding standards and Godot-specific con
 - **Dialogue System** - Typing effect with multi-line progression
 - **Combat System** - Turn-based battles with abilities
 - **Creature Discovery** - Wild creatures in the woods
-- **Taming** - Battle-based creature capture
+- **Taming** - Trust-based taming with items (Forest Berries)
 - **Party Management** - Up to 4 creatures in party
 - **Sanctuary** - Unlimited creature storage
 - **Relationships** - Progress through interactions (with cooldown)
@@ -145,6 +145,7 @@ See [CONVENTIONS.md](CONVENTIONS.md) for coding standards and Godot-specific con
 - **Quest System** - Rival and boss encounters
 - **Experience & Leveling** - XP rewards and stat scaling
 - **Save/Load System** - 3 save slots, auto-save after battles and events
+- **Inventory System** - Item collection, stacking, use items
 
 ### Playable Areas
 - **Bramblewick Village** - Starting settlement with buildings, NPC, doors, items
