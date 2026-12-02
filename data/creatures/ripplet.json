@@ -1,0 +1,41 @@
+{
+  "species_id": "ripplet",
+  "name": "Ripplet",
+  "elements": ["water"],
+  "role": "defense",
+  "habitats": ["rivers", "lakes"],
+  "base_stats": {
+    "hp": 50,
+    "attack": 35,
+    "defense": 45,
+    "magic": 40,
+    "resistance": 50,
+    "speed": 40
+  },
+  "abilities": ["tidal_veil", "bubble_barrier", "healing_rain"],
+  "taming_method": {
+    "type": "quest",
+    "requirements": {
+      "description": "Find its missing water crystal and return it"
+    }
+  },
+  "evolution_options": [
+    {
+      "target": "glacielle",
+      "requirements": {
+        "environmental_affinity": {
+          "water": 50
+        },
+        "level": 20
+      }
+    },
+    {
+      "target": "deepcurrent",
+      "requirements": {
+        "relationship": 80,
+        "level": 20
+      }
+    }
+  ],
+  "rarity": "starter"
+}

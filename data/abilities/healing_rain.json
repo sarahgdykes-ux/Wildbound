@@ -1,0 +1,16 @@
+{
+  "ability_id": "healing_rain",
+  "name": "Healing Rain",
+  "element": "water",
+  "type": "support",
+  "power": 0,
+  "accuracy": 100,
+  "effects": [
+    {
+      "type": "heal",
+      "value": 35
+    }
+  ],
+  "cooldown": 3,
+  "description": "Summons healing rain that restores HP."
+}

@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Starter creature selection screen with 3 options (Mosskit, Cindlet, Ripplet)
+- Ripplet creature (Water, Defense/Support) with abilities: Tidal Veil, Bubble Barrier, Healing Rain
+- New abilities: Tidal Veil, Bubble Barrier, Healing Rain
 - Three new creatures: Shroomble, Wispin, Duskit
 - New abilities: Sleepy Spores, Poison Powder, Spore Cloud, Guiding Glow, Flash, Healing Light, Shadow Sneak, Night Slash, Confuse Ray
 - Discovery taming method (for Shroomble)
@@ -17,8 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Save menu UI accessible via Escape key
 - Save point in Bramblewick Village
 - SaveManager autoload singleton
-- New game flow with starter creature
 - Save versioning for future compatibility
+
+### Changed
+- New game flow now shows starter selection instead of auto-generating Mosskit
+- Starter creatures start at level 5 for better early game experience
+- Starter selection auto-saves after choosing
 
 ### Changed
 - Main scene now checks for save file on startup

@@ -154,10 +154,11 @@ See [CONVENTIONS.md](CONVENTIONS.md) for coding standards and Godot-specific con
 
 ### Creatures
 - **Mosskit** - Nature starter creature (trust taming with Forest Berries)
+- **Cindlet** - Fire starter creature (battle taming)
+- **Ripplet** - Water starter creature (quest taming)
 - **Shroomble** - Nature support creature (discovery taming)
 - **Wispin** - Light specialist creature (quest taming)
 - **Duskit** - Shadow trickster creature (quest taming)
-- **Cindlet** - Fire creature (available in data, battle taming)
 - Additional creatures can be added via JSON data files
 
 ## Development Roadmap
