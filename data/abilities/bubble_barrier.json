@@ -1,0 +1,16 @@
+{
+  "ability_id": "bubble_barrier",
+  "name": "Bubble Barrier",
+  "element": "water",
+  "type": "status",
+  "power": 0,
+  "accuracy": 100,
+  "effects": [
+    {
+      "type": "resistance_boost",
+      "value": 0.3
+    }
+  ],
+  "cooldown": 2,
+  "description": "Creates a protective bubble barrier that boosts resistance."
+}

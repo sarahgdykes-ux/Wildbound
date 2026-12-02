@@ -1,0 +1,189 @@
+[gd_scene load_steps=2 format=3 uid="uid://starter_selection_scene"]
+
+[ext_resource type="Script" path="res://scripts/starter_selection.gd" id="1_starter"]
+
+[node name="StarterSelection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_starter")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.15, 0.2, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_type_colors = &"font_color"
+theme_override_font_sizes/font_size = 32
+text = "Choose Your Starter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 110.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_type_colors = &"font_color"
+theme_override_font_sizes/font_size = 16
+text = "Select the creature that will begin your journey"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MosskitOption" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 180.0
+offset_right = -130.0
+offset_bottom = 450.0
+grow_horizontal = 2
+
+[node name="MosskitPanel" type="VBoxContainer" parent="MosskitOption"]
+layout_mode = 2
+
+[node name="MosskitName" type="Label" parent="MosskitOption/MosskitPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+theme_override_font_sizes/font_size = 24
+text = "Mosskit"
+horizontal_alignment = 1
+
+[node name="MosskitElement" type="Label" parent="MosskitOption/MosskitPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "Nature - Support/Speed"
+horizontal_alignment = 1
+
+[node name="MosskitStats" type="Label" parent="MosskitOption/MosskitPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "HP: 45 | Atk: 30 | Def: 35
+Mag: 40 | Res: 35 | Spd: 55"
+horizontal_alignment = 1
+
+[node name="MosskitDesc" type="Label" parent="MosskitOption/MosskitPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "A curious woodland creature with leaf-shaped ears and moss-covered fur. Quick and supportive."
+text_autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MosskitButton" type="Button" parent="MosskitOption/MosskitPanel"]
+layout_mode = 2
+text = "Choose Mosskit"
+
+[node name="CindletOption" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 180.0
+offset_right = 130.0
+offset_bottom = 450.0
+grow_horizontal = 2
+
+[node name="CindletPanel" type="VBoxContainer" parent="CindletOption"]
+layout_mode = 2
+
+[node name="CindletName" type="Label" parent="CindletOption/CindletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+theme_override_font_sizes/font_size = 24
+text = "Cindlet"
+horizontal_alignment = 1
+
+[node name="CindletElement" type="Label" parent="CindletOption/CindletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "Fire - Attacker"
+horizontal_alignment = 1
+
+[node name="CindletStats" type="Label" parent="CindletOption/CindletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "HP: 40 | Atk: 55 | Def: 30
+Mag: 35 | Res: 30 | Spd: 50"
+horizontal_alignment = 1
+
+[node name="CindletDesc" type="Label" parent="CindletOption/CindletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "A bold salamander-like creature with glowing ember tail. Powerful and affectionate."
+text_autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="CindletButton" type="Button" parent="CindletOption/CindletPanel"]
+layout_mode = 2
+text = "Choose Cindlet"
+
+[node name="RippletOption" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 130.0
+offset_top = 180.0
+offset_right = 400.0
+offset_bottom = 450.0
+grow_horizontal = 2
+
+[node name="RippletPanel" type="VBoxContainer" parent="RippletOption"]
+layout_mode = 2
+
+[node name="RippletName" type="Label" parent="RippletOption/RippletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+theme_override_font_sizes/font_size = 24
+text = "Ripplet"
+horizontal_alignment = 1
+
+[node name="RippletElement" type="Label" parent="RippletOption/RippletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "Water - Defense/Support"
+horizontal_alignment = 1
+
+[node name="RippletStats" type="Label" parent="RippletOption/RippletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "HP: 50 | Atk: 35 | Def: 45
+Mag: 40 | Res: 50 | Spd: 40"
+horizontal_alignment = 1
+
+[node name="RippletDesc" type="Label" parent="RippletOption/RippletPanel"]
+layout_mode = 2
+theme_type_colors = &"font_color"
+text = "A gentle aquatic creature with translucent fins. Clever and defensive."
+text_autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="RippletButton" type="Button" parent="RippletOption/RippletPanel"]
+layout_mode = 2
+text = "Choose Ripplet"
