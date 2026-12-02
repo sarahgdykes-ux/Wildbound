@@ -14,7 +14,7 @@ func _ready():
 
 	# Connect to village exit
 	$VillageExit.body_entered.connect(_on_village_exit_entered)
-	
+
 	# Connect to ruins exit
 	$RuinsExit.body_entered.connect(_on_ruins_exit_entered)
 
@@ -24,9 +24,12 @@ func _ready():
 	# Connect creature encounters
 	for creature in $Creatures.get_children():
 		creature.taming_started.connect(_on_taming_started)
-		taming_ui.taming_success.connect(_on_taming_success)
-		taming_ui.taming_failed.connect(_on_taming_failed)
-		taming_ui.fled.connect(_on_fled)
+
+	# Connect taming UI signals
+	taming_ui.taming_success.connect(_on_taming_success)
+	taming_ui.taming_failed.connect(_on_taming_failed)
+	taming_ui.fled.connect(_on_fled)
+
 	PartyManager.party_changed.connect(_update_party_count)
 	_update_party_count()
 	

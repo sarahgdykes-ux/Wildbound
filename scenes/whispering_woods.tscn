@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://l2m3n4o5p6q7" path="res://scenes/item.tscn" id="8_item"]
 [ext_resource type="PackedScene" uid="uid://m3n4o5p6q7r8" path="res://scenes/breakable_wall.tscn" id="9_breakable"]
 [ext_resource type="PackedScene" uid="uid://n4o5p6q7r8ta" path="res://scenes/water.tscn" id="10_water"]
-[ext_resource type="PackedScene" uid="uid://q7r8tat0u1v2" path="res://scenes/taming_ui.tscn" id="11_taming"]
+[ext_resource type="PackedScene" uid="uid://x3y4z5a6b7c8" path="res://scenes/taming_ui.tscn" id="11_taming"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(64, 64)
