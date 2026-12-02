@@ -4,6 +4,7 @@ extends Area2D
 ## Can be encountered and tamed
 
 signal encounter_started(creature_data: Dictionary, creature_sprite: Node2D)
+signal taming_started(creature_data: Dictionary, creature_sprite: Node2D)
 
 @onready var trigger_area = $TriggerArea
 
@@ -19,7 +20,7 @@ func _on_body_entered(body: Node2D):
 		var creature_data = DataManager.get_creature(species_id)
 		if not creature_data.is_empty():
 			is_encountered = true
-			emit_signal("encounter_started", creature_data, self)
+			emit_signal("taming_started", creature_data, self)
 
 func _on_body_exited(body: Node2D):
 	if body.is_in_group("player"):

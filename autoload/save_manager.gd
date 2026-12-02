@@ -245,7 +245,7 @@ func save_exists(slot: int = 0) -> bool:
 
 ## Get save slot info
 func get_save_info(slot: int = 0) -> Dictionary:
-	var save_file = SAVE_DIR + "save_" + str(slot) + ".json
+	var save_file = SAVE_DIR + "save_" + str(slot) + ".json"
 	
 	if not FileAccess.file_exists(save_file):
 		return {}
