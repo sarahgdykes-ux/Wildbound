@@ -31,8 +31,8 @@ func _update_inventory():
 	for item_id in inventory:
 		var quantity = inventory[item_id]
 		var item_data = DataManager.get_item(item_id)
-		var name = item_data.get("name", item_id)
-		text += name + " x" + str(quantity) + "\n"
+		var item_name = item_data.get("name", item_id)
+		text += item_name + " x" + str(quantity) + "\n"
 	
 	item_list.text = text.strip_edges()
 
