@@ -107,6 +107,15 @@ position = Vector2(350, 350)
 [node name="Mosskit2" parent="Creatures" unique_id=880045165 instance=ExtResource("7_creature")]
 position = Vector2(550, 250)
 
+[node name="Shroomble1" parent="Creatures" unique_id=912345678 instance=ExtResource("7_creature")]
+position = Vector2(450, 550)
+
+[node name="Wispin1" parent="Creatures" unique_id=912345679 instance=ExtResource("7_creature")]
+position = Vector2(750, 400)
+
+[node name="Duskit1" parent="Creatures" unique_id=912345680 instance=ExtResource("7_creature")]
+position = Vector2(650, 550)
+
 [node name="Shroomble" parent="Creatures" unique_id=1745101302 instance=ExtResource("7_creature")]
 position = Vector2(750, 400)
 

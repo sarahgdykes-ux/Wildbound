@@ -1,0 +1,32 @@
+{
+  "species_id": "shroomble",
+  "name": "Shroomble",
+  "elements": ["nature"],
+  "role": "support",
+  "habitats": ["whispering_woods"],
+  "base_stats": {
+    "hp": 40,
+    "attack": 25,
+    "defense": 30,
+    "magic": 45,
+    "resistance": 40,
+    "speed": 35
+  },
+  "abilities": ["sleepy_spores", "poison_powder", "spore_cloud"],
+  "taming_method": {
+    "type": "discovery",
+    "requirements": {
+      "description": "Follow glowing spores to its hidden resting place"
+    }
+  },
+  "evolution_options": [
+    {
+      "target": "mycrown",
+      "requirements": {
+        "level": 18,
+        "abilities_used": 30
+      }
+    }
+  ],
+  "rarity": "common"
+}

@@ -1,0 +1,33 @@
+{
+  "species_id": "duskit",
+  "name": "Duskit",
+  "elements": ["shadow"],
+  "role": "trickster",
+  "habitats": ["whispering_woods"],
+  "base_stats": {
+    "hp": 40,
+    "attack": 40,
+    "defense": 30,
+    "magic": 45,
+    "resistance": 35,
+    "speed": 55
+  },
+  "abilities": ["shadow_sneak", "night_slash", "confuse_ray"],
+  "taming_method": {
+    "type": "quest",
+    "requirements": {
+      "description": "Recover its hidden shiny-object collection"
+    }
+  },
+  "evolution_options": [
+    {
+      "target": "nocturnix",
+      "requirements": {
+        "level": 18,
+        "nighttime_battles": 10,
+        "abilities_used": 25
+      }
+    }
+  ],
+  "rarity": "common"
+}

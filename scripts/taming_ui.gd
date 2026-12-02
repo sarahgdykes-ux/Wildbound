@@ -40,7 +40,11 @@ func start_taming(creature_data: Dictionary, creature_sprite: Node2D):
 		"battle":
 			req_text = "Win battle with low HP remaining"
 		"quest":
-			req_text = "Complete specific quest"
+			var description = taming_req.requirements.get("description", "Complete specific quest")
+			req_text = description
+		"discovery":
+			var description = taming_req.requirements.get("description", "Discover its secret")
+			req_text = description
 		_:
 			req_text = "Unknown method"
 	
@@ -65,6 +69,8 @@ func _on_tame():
 			success = _attempt_battle_taming()
 		"quest":
 			success = _attempt_quest_taming()
+		"discovery":
+			success = _attempt_discovery_taming()
 		_:
 			success = false
 	
@@ -87,7 +93,10 @@ func _check_requirements() -> bool:
 			# TODO: Check battle result
 			pass
 		"quest":
-			# TODO: Check quest completion
+			# For MVP, quest taming is auto-success (TODO: implement quest checking)
+			pass
+		"discovery":
+			# For MVP, discovery taming is auto-success (TODO: implement discovery mechanics)
 			pass
 	
 	return true
@@ -120,8 +129,14 @@ func _attempt_battle_taming() -> bool:
 func _attempt_quest_taming() -> bool:
 	# For MVP, this would check quest completion
 	# TODO: Implement quest taming
-	print("TamingUI: Quest taming not yet implemented")
-	return false
+	print("TamingUI: Quest taming - auto-success for MVP")
+	return true
+
+func _attempt_discovery_taming() -> bool:
+	# For MVP, discovery taming is auto-success
+	# TODO: Implement discovery mechanics (follow spores, find hidden locations)
+	print("TamingUI: Discovery taming - auto-success for MVP")
+	return true
 
 func _on_taming_failed():
 	print("TamingUI: Taming failed")

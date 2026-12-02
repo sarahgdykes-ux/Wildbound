@@ -1,0 +1,16 @@
+{
+  "ability_id": "healing_light",
+  "name": "Healing Light",
+  "element": "light",
+  "type": "support",
+  "power": 0,
+  "accuracy": 100,
+  "effects": [
+    {
+      "type": "heal",
+      "value": 30
+    }
+  ],
+  "cooldown": 3,
+  "description": "Restores HP with a gentle healing light."
+}

@@ -1,0 +1,33 @@
+{
+  "species_id": "wispin",
+  "name": "Wispin",
+  "elements": ["light"],
+  "role": "specialist",
+  "habitats": ["whispering_woods"],
+  "base_stats": {
+    "hp": 40,
+    "attack": 30,
+    "defense": 30,
+    "magic": 50,
+    "resistance": 45,
+    "speed": 45
+  },
+  "abilities": ["guiding_glow", "flash", "healing_light"],
+  "taming_method": {
+    "type": "quest",
+    "requirements": {
+      "description": "Locate missing lantern fragments and restore its light"
+    }
+  },
+  "evolution_options": [
+    {
+      "target": "lumora",
+      "requirements": {
+        "level": 18,
+        "abilities_used": 25,
+        "caves_explored": 5
+      }
+    }
+  ],
+  "rarity": "common"
+}

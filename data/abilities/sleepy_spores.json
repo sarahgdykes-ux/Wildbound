@@ -1,0 +1,17 @@
+{
+  "ability_id": "sleepy_spores",
+  "name": "Sleepy Spores",
+  "element": "nature",
+  "type": "status",
+  "power": 0,
+  "accuracy": 75,
+  "effects": [
+    {
+      "type": "status",
+      "status": "sleep",
+      "chance": 0.6
+    }
+  ],
+  "cooldown": 2,
+  "description": "Releases sleep-inducing spores that may put the target to sleep."
+}

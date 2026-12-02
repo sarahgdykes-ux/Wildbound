@@ -1,0 +1,16 @@
+{
+  "ability_id": "night_slash",
+  "name": "Night Slash",
+  "element": "shadow",
+  "type": "physical",
+  "power": 40,
+  "accuracy": 100,
+  "effects": [
+    {
+      "type": "damage",
+      "value": 40
+    }
+  ],
+  "cooldown": 0,
+  "description": "A powerful slash enhanced by darkness."
+}

@@ -1,0 +1,17 @@
+{
+  "ability_id": "poison_powder",
+  "name": "Poison Powder",
+  "element": "nature",
+  "type": "status",
+  "power": 0,
+  "accuracy": 80,
+  "effects": [
+    {
+      "type": "status",
+      "status": "poison",
+      "chance": 0.7
+    }
+  ],
+  "cooldown": 1,
+  "description": "Scatters toxic powder that may poison the target."
+}

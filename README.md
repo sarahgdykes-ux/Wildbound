@@ -153,8 +153,11 @@ See [CONVENTIONS.md](CONVENTIONS.md) for coding standards and Godot-specific con
 - **Hollow Ruins** - Ancient ruins with puzzle, rival, and boss
 
 ### Creatures
-- **Mosskit** - Nature starter creature
-- **Cindlet** - Fire creature (available in data)
+- **Mosskit** - Nature starter creature (trust taming with Forest Berries)
+- **Shroomble** - Nature support creature (discovery taming)
+- **Wispin** - Light specialist creature (quest taming)
+- **Duskit** - Shadow trickster creature (quest taming)
+- **Cindlet** - Fire creature (available in data, battle taming)
 - Additional creatures can be added via JSON data files
 
 ## Development Roadmap

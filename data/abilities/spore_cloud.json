@@ -1,0 +1,22 @@
+{
+  "ability_id": "spore_cloud",
+  "name": "Spore Cloud",
+  "element": "nature",
+  "type": "status",
+  "power": 0,
+  "accuracy": 85,
+  "effects": [
+    {
+      "type": "status",
+      "status": "poison",
+      "chance": 0.4
+    },
+    {
+      "type": "status",
+      "status": "sleep",
+      "chance": 0.3
+    }
+  ],
+  "cooldown": 3,
+  "description": "Creates a cloud of spores that may poison or sleep the target."
+}

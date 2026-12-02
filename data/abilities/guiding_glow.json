@@ -1,0 +1,20 @@
+{
+  "ability_id": "guiding_glow",
+  "name": "Guiding Glow",
+  "element": "light",
+  "type": "special",
+  "power": 40,
+  "accuracy": 100,
+  "effects": [
+    {
+      "type": "damage",
+      "value": 40
+    },
+    {
+      "type": "accuracy_boost",
+      "value": 0.2
+    }
+  ],
+  "cooldown": 0,
+  "description": "Emits a guiding light that damages the target and boosts accuracy."
+}

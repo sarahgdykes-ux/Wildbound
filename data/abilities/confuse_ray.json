@@ -1,0 +1,17 @@
+{
+  "ability_id": "confuse_ray",
+  "name": "Confuse Ray",
+  "element": "shadow",
+  "type": "status",
+  "power": 0,
+  "accuracy": 75,
+  "effects": [
+    {
+      "type": "status",
+      "status": "confuse",
+      "chance": 0.7
+    }
+  ],
+  "cooldown": 2,
+  "description": "Fires a confusing ray that may confuse the target."
+}

@@ -24,6 +24,15 @@ func _ready():
 	# Connect creature encounters
 	for creature in $Creatures.get_children():
 		creature.taming_started.connect(_on_taming_started)
+		# Set species IDs based on creature names
+		if "Mosskit" in creature.name:
+			creature.species_id = "mosskit"
+		elif "Shroomble" in creature.name:
+			creature.species_id = "shroomble"
+		elif "Wispin" in creature.name:
+			creature.species_id = "wispin"
+		elif "Duskit" in creature.name:
+			creature.species_id = "duskit"
 
 	# Connect taming UI signals
 	taming_ui.taming_success.connect(_on_taming_success)

@@ -1,0 +1,16 @@
+{
+  "ability_id": "flash",
+  "name": "Flash",
+  "element": "light",
+  "type": "status",
+  "power": 0,
+  "accuracy": 100,
+  "effects": [
+    {
+      "type": "accuracy_lower",
+      "value": -0.3
+    }
+  ],
+  "cooldown": 2,
+  "description": "Creates a bright flash that lowers the target's accuracy."
+}

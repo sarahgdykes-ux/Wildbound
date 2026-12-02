@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Three new creatures: Shroomble, Wispin, Duskit
+- New abilities: Sleepy Spores, Poison Powder, Spore Cloud, Guiding Glow, Flash, Healing Light, Shadow Sneak, Night Slash, Confuse Ray
+- Discovery taming method (for Shroomble)
+- Quest taming method (for Wispin and Duskit)
 - Save/Load system with 3 save slots
 - Auto-save after battles and quest completion
 - Save menu UI accessible via Escape key
