@@ -68,7 +68,7 @@ func _on_taming_started(creature_data: Dictionary, creature_sprite: Node2D):
 	current_creature_sprite = creature_sprite
 	taming_ui.start_taming(creature_data, creature_sprite)
 
-func _on_taming_success(species_id: String) -> void:
+func _on_taming_success(_species_id: String) -> void:
 	var species_data := DataManager.get_creature(species_id)
 	if species_data.is_empty():
 		_on_taming_failed()
@@ -87,17 +87,17 @@ func _on_taming_success(species_id: String) -> void:
 	current_creature_data = {}
 	current_creature_sprite = null
 
-func _on_taming_failed() -> void:
+func _on_taming_failed(_species_id: String) -> void:
 	print("WhisperingWoods: Taming failed")
 	if current_creature_sprite:
 		current_creature_sprite.is_encountered = false
 	current_creature_data = {}
 	current_creature_sprite = null
 
-func _on_fled():
+func _on_fled() -> void:
 	print("WhisperingWoods: Fled from creature")
 	current_creature_data = {}
 	current_creature_sprite = null
 
-func _on_item_collected(item_id: String):
-	print("WhisperingWoods: Collected item: ", item_id)
+func _on_item_collected(_item_id: String):
+	print("WhisperingWoods: Collected item: ", _item_id)
