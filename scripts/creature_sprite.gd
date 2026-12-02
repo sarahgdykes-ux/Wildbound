@@ -3,7 +3,6 @@ extends Area2D
 ## Wild creature sprite
 ## Can be encountered and tamed
 
-signal encounter_started(creature_data: Dictionary, creature_sprite: Node2D)
 signal taming_started(creature_data: Dictionary, creature_sprite: Node2D)
 
 @onready var trigger_area = $TriggerArea
