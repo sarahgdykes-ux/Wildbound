@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://jaj0k1l2m3n4" path="res://scenes/dialogue_box.tscn" id="5_dialogue"]
 [ext_resource type="PackedScene" uid="uid://k1l2m3n4o5p6" path="res://scenes/door.tscn" id="6_door"]
 [ext_resource type="PackedScene" uid="uid://l2m3n4o5p6q7" path="res://scenes/item.tscn" id="7_item"]
+[ext_resource type="Script" uid="uid://cur47hk0fqa4r" path="res://scripts/save_point.gd" id="8_save_point"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(64, 64)

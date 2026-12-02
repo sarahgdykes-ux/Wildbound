@@ -233,7 +233,7 @@ func _deserialize_inventory(inventory_data: Dictionary) -> void:
 		InventoryManager.add_item(item_id, quantity)
 
 ## Deserialize world state
-func _deserialize_world_state(world_state: Dictionary) -> void:
+func _deserialize_world_state(_world_state: Dictionary) -> void:
 	# TODO: Implement world state restoration
 	# This would handle collected items, defeated creatures, opened doors, etc.
 	print("SaveManager: World state loaded (TODO: implement restoration)")
