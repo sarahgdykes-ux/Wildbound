@@ -68,19 +68,19 @@ func _on_taming_started(creature_data: Dictionary, creature_sprite: Node2D):
 	current_creature_sprite = creature_sprite
 	taming_ui.start_taming(creature_data, creature_sprite)
 
-func _on_taming_success(_species_id: String) -> void:
+func _on_taming_success(species_id: String) -> void:
 	var species_data := DataManager.get_creature(species_id)
 	if species_data.is_empty():
 		_on_taming_failed()
 		return
-	
+
 	var new_creature := CreatureInstance.new()
 	new_creature.initialize(species_data)
 	new_creature.known_abilities = species_data.get("abilities", []).duplicate()
 	new_creature.creature_id = species_id + "_" + str(randi_range(1000, 9999))
 	if not PartyManager.add_creature(new_creature):
 		SanctuaryManager.add_creature(new_creature)
-	
+
 	if current_creature_sprite:
 		current_creature_sprite.queue_free()
 	print("WhisperingWoods: Tamed ", species_id)
