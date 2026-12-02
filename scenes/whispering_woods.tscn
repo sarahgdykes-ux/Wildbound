@@ -161,9 +161,7 @@ vertical_alignment = 1
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1732166303]
 
-[node name="EncounterUI" parent="HUDLayer" unique_id=1438491962 instance=ExtResource("11_encounter"]
-
-[node name="TamingUI" parent="HUDLayer" unique_id=2098765432 instance=ExtResource("12_taming")]
+[node name="TamingUI" parent="HUDLayer" unique_id=2098765432 instance=ExtResource("11_taming")]
 
 [node name="PartyCount" type="Label" parent="HUDLayer" unique_id=207612450]
 offset_left = 24.0
