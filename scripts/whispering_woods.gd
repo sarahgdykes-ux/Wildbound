@@ -71,7 +71,7 @@ func _on_taming_started(creature_data: Dictionary, creature_sprite: Node2D):
 func _on_taming_success(species_id: String) -> void:
 	var species_data := DataManager.get_creature(species_id)
 	if species_data.is_empty():
-		_on_taming_failed()
+		_on_taming_failed(species_id)
 		return
 
 	var new_creature := CreatureInstance.new()
