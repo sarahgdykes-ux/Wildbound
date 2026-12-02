@@ -10,17 +10,17 @@ extends Control
 func _ready():
 	visible = false
 	close.pressed.connect(_on_close)
-	InventoryManager.item_added.connect(_update_inventory)
-	InventoryManager.item_removed.connect(_update_inventory)
+	InventoryManager.item_added.connect(_on_item_added)
+	InventoryManager.item_removed.connect(_on_item_removed)
 
 func show_inventory():
 	visible = true
-	_update_inventory()
+	_update_inventory("")
 
 func hide_inventory():
 	visible = false
 
-func _update_inventory():
+func _update_inventory(_item_id: String = ""):
 	var inventory = InventoryManager.get_inventory()
 	
 	if inventory.is_empty():
@@ -38,3 +38,9 @@ func _update_inventory():
 
 func _on_close():
 	hide_inventory()
+
+func _on_item_added(_item_id: String):
+	_update_inventory(_item_id)
+
+func _on_item_removed(_item_id: String):
+	_update_inventory(_item_id)
